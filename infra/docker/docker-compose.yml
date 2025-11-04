@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: ai-seo-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ai_seo
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - ai-seo-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: ai-seo-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - ai-seo-network
+
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: ai-seo-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - ai-seo-network
+
+volumes:
+  mongodb_data:
+  qdrant_data:
+
+networks:
+  ai-seo-network:
+    driver: bridge
+

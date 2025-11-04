@@ -1,0 +1,30 @@
+{
+  "name": "ai-seo-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered SEO analysis and content optimization platform",
+  "scripts": {
+    "dev:api": "pnpm --filter @ai-seo/api dev",
+    "dev:web": "pnpm --filter @ai-seo/web dev",
+    "dev:ai": "cd services/ai-orchestrator && python -m uvicorn main:app --reload --port 5055",
+    "dev:stack": "docker-compose -f infra/docker/docker-compose.yml up",
+    "dev:all": "concurrently \"pnpm dev:stack\" \"pnpm dev:api\" \"pnpm dev:web\" \"pnpm dev:ai\"",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean && rm -rf node_modules",
+    "seed": "pnpm --filter @ai-seo/api seed",
+    "demo": "pnpm seed && pnpm dev:all"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
+
